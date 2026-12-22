@@ -70,9 +70,9 @@ def test_e2e_eight_acceptance_scenarios():
     )
     assert r6b.status_code == 200
     reply6b = r6b.json()["reply"]
-    match = re.search(r"RES-[A-Z0-9]+", reply6b)
+    match = re.search(r"RES[-\u2010-\u2015]([A-Z0-9]+)", reply6b)
     assert match is not None, f"Expected reservation ID in reply: {reply6b}"
-    res_id = match.group(0)
+    res_id = f"RES-{match.group(1)}"
 
     try:
         # 7. Cancel the reservation
