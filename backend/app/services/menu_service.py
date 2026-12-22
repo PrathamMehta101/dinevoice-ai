@@ -82,13 +82,27 @@ def check_menu_item_allergens(db: Session, item_id: str) -> dict[str, object] | 
         select(MenuAllergenReviewStatus).where(MenuAllergenReviewStatus.menu_item_id == item.menu_item_id)
     )
 
+    supplier_status = review.supplier_verification_status if review else "unknown"
+    cross_contact = review.cross_contact_status if review else "unknown"
+    mapping_status = review.ingredient_mapping_status if review else "unknown"
+    safety_verified = (
+        mapping_status == "verified"
+        and supplier_status == "verified"
+        and cross_contact == "verified_safe"
+    )
+
     return {
         "menu_item_id": item.menu_item_id,
         "item_name": item.item_name,
         "ingredients": ingredients,
         "known_allergens": known_allergens,
-        "ingredient_mapping_status": review.ingredient_mapping_status if review else "unknown",
-        "supplier_verification_status": review.supplier_verification_status if review else "unknown",
-        "cross_contact_status": review.cross_contact_status if review else "unknown",
-        "safety_notes": review.safety_notes if review else "Allergen review status unavailable; confirm with staff.",
+        "ingredient_mapping_status": mapping_status,
+        "supplier_verification_status": supplier_status,
+        "cross_contact_status": cross_contact,
+        "safety_verified": safety_verified,
+        "safety_notes": (
+            review.safety_notes
+            if review
+            else "Allergen review status unavailable; cannot guarantee allergen safety. Please confirm with staff."
+        ),
     }

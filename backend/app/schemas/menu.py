@@ -34,4 +34,5 @@ class AllergenReportOut(BaseModel):
     ingredient_mapping_status: str
     supplier_verification_status: str
     cross_contact_status: str
+    safety_verified: bool = False
     safety_notes: str

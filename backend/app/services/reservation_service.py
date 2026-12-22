@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta
 import uuid
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -7,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.models.reservation import DiningTable, Reservation
 from app.models.restaurant import Restaurant, RestaurantHours
 
+IST = ZoneInfo("Asia/Kolkata")
 DEFAULT_RESERVATION_DURATION_MINUTES = 90
 ACTIVE_RESERVATION_STATUSES = {"confirmed", "pending"}
 
@@ -23,6 +25,10 @@ def _time_windows_overlap(start_a: time, start_b: time, duration_minutes: int) -
 def _validate_open_for_reservation(
     db: Session, reservation_date: date, reservation_time: time
 ) -> str | None:
+    today_ist = datetime.now(IST).date()
+    if reservation_date < today_ist:
+        return "Cannot book a reservation for a past date."
+
     day_name = reservation_date.strftime("%A")
     hours = db.scalar(
         select(RestaurantHours).where(RestaurantHours.day_of_week.ilike(day_name))
@@ -105,6 +111,24 @@ def create_reservation(
     restaurant = db.scalar(select(Restaurant).limit(1))
     if restaurant is None:
         raise ValueError("Restaurant record not found")
+
+    cleaned_phone = customer_phone.strip()
+    existing_same_guest = list(
+        db.scalars(
+            select(Reservation).where(
+                Reservation.customer_phone == cleaned_phone,
+                Reservation.reservation_date == reservation_date,
+                Reservation.status.in_(ACTIVE_RESERVATION_STATUSES),
+            )
+        )
+    )
+    if any(
+        _time_windows_overlap(res.reservation_time, reservation_time, duration_minutes)
+        for res in existing_same_guest
+    ):
+        raise ValueError(
+            "An active reservation already exists for this phone number around the requested time."
+        )
 
     available_tables = find_available_tables(
         db,

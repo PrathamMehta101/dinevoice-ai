@@ -8,6 +8,7 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
+from app.agent.guardrails import sanitize_output, validate_user_input
 from app.agent.state import AgentState
 from app.core.config import get_settings
 from app.tools.restaurant_tools import ALL_RESTAURANT_TOOLS
@@ -89,19 +90,28 @@ def get_agent_graph():
 
 
 def run_agent_turn(message: str, conversation_id: str) -> dict[str, object]:
+    guard = validate_user_input(message)
+    if not guard.allowed:
+        return {
+            "conversation_id": conversation_id,
+            "reply": guard.fallback_reply,
+            "error": guard.reason,
+        }
+
     graph = get_agent_graph()
     config = {"configurable": {"thread_id": conversation_id}}
     try:
         result = graph.invoke(
-            {"messages": [HumanMessage(content=message)], "step_count": 0},
+            {"messages": [HumanMessage(content=message.strip())], "step_count": 0},
             config=config,
         )
         last_msg = result["messages"][-1]
-        reply = last_msg.content if isinstance(last_msg.content, str) else str(last_msg.content)
+        raw_reply = last_msg.content if isinstance(last_msg.content, str) else str(last_msg.content)
+        reply = sanitize_output(raw_reply)
         return {"conversation_id": conversation_id, "reply": reply, "error": None}
     except Exception:
         return {
             "conversation_id": conversation_id,
-            "reply": "I'm having trouble connecting right now. Please try again in a moment or contact The Kitchen staff directly.",
+            "reply": "I'm having trouble connecting right now. Please try again in a moment or call The Kitchen at +912200000000 for staff assistance.",
             "error": "agent_execution_failed",
         }
