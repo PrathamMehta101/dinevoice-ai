@@ -1,5 +1,6 @@
 from datetime import datetime
 from functools import lru_cache
+import time
 from zoneinfo import ZoneInfo
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
@@ -65,7 +66,8 @@ def _assistant_node(state: AgentState) -> dict[str, object]:
         }
 
     llm_with_tools = _create_llm()
-    messages = [_build_system_message(), *state["messages"]]
+    recent_messages = list(state["messages"])[-12:]
+    messages = [_build_system_message(), *recent_messages]
     response = llm_with_tools.invoke(messages)
     return {"messages": [response], "step_count": step_count + 1}
 
@@ -100,18 +102,22 @@ def run_agent_turn(message: str, conversation_id: str) -> dict[str, object]:
 
     graph = get_agent_graph()
     config = {"configurable": {"thread_id": conversation_id}}
-    try:
-        result = graph.invoke(
-            {"messages": [HumanMessage(content=message.strip())], "step_count": 0},
-            config=config,
-        )
-        last_msg = result["messages"][-1]
-        raw_reply = last_msg.content if isinstance(last_msg.content, str) else str(last_msg.content)
-        reply = sanitize_output(raw_reply)
-        return {"conversation_id": conversation_id, "reply": reply, "error": None}
-    except Exception:
-        return {
-            "conversation_id": conversation_id,
-            "reply": "I'm having trouble connecting right now. Please try again in a moment or call The Kitchen at +912200000000 for staff assistance.",
-            "error": "agent_execution_failed",
-        }
+    for attempt in range(3):
+        try:
+            result = graph.invoke(
+                {"messages": [HumanMessage(content=message.strip())], "step_count": 0},
+                config=config,
+            )
+            last_msg = result["messages"][-1]
+            raw_reply = last_msg.content if isinstance(last_msg.content, str) else str(last_msg.content)
+            reply = sanitize_output(raw_reply)
+            return {"conversation_id": conversation_id, "reply": reply, "error": None}
+        except Exception:
+            if attempt < 2:
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            return {
+                "conversation_id": conversation_id,
+                "reply": "I'm having trouble connecting right now. Please try again in a moment or call The Kitchen at +912200000000 for staff assistance.",
+                "error": "agent_execution_failed",
+            }

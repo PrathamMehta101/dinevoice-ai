@@ -8,6 +8,7 @@ from app.api.menu import router as menu_router
 from app.api.reservations import router as reservations_router
 from app.api.restaurant import router as restaurant_router
 from app.api.speech import router as speech_router
+from app.api.voice import router as voice_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -37,3 +38,4 @@ app.include_router(restaurant_router)
 app.include_router(menu_router)
 app.include_router(reservations_router)
 app.include_router(speech_router)
+app.include_router(voice_router)

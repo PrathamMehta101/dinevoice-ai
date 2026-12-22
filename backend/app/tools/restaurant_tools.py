@@ -52,16 +52,16 @@ class MenuItemIdInput(BaseModel):
 
 
 class CheckAvailabilityInput(BaseModel):
-    reservation_date: date = Field(..., description="Reservation date in YYYY-MM-DD format.")
-    reservation_time: time = Field(..., description="Reservation time in HH:MM format (24-hour).")
+    reservation_date: str = Field(..., description="Reservation date in YYYY-MM-DD format.")
+    reservation_time: str = Field(..., description="Reservation time in HH:MM format (24-hour).")
     party_size: int = Field(..., ge=1, le=20, description="Number of guests (1 to 20).")
 
 
 class CreateReservationInput(BaseModel):
     customer_name: str = Field(..., min_length=2, max_length=120, description="Guest full name.")
     customer_phone: str = Field(..., min_length=10, max_length=20, description="Guest phone number.")
-    reservation_date: date = Field(..., description="Reservation date in YYYY-MM-DD format.")
-    reservation_time: time = Field(..., description="Reservation time in HH:MM format (24-hour).")
+    reservation_date: str = Field(..., description="Reservation date in YYYY-MM-DD format.")
+    reservation_time: str = Field(..., description="Reservation time in HH:MM format (24-hour).")
     party_size: int = Field(..., ge=1, le=20, description="Number of guests (1 to 20).")
     special_requests: str = Field(default="none", max_length=500, description="Optional special requests.")
 
@@ -181,17 +181,19 @@ def check_allergens(item_id: str) -> dict[str, object]:
 
 @tool(args_schema=CheckAvailabilityInput)
 def check_availability(
-    reservation_date: date,
-    reservation_time: time,
+    reservation_date: str,
+    reservation_time: str,
     party_size: int,
 ) -> dict[str, object]:
     """Check if a table is available for the given date, time, and party size."""
     db = SessionLocal()
     try:
+        parsed_date = date.fromisoformat(reservation_date.strip())
+        parsed_time = time.fromisoformat(reservation_time.strip())
         tables = svc_find_available_tables(
             db,
-            reservation_date=reservation_date,
-            reservation_time=reservation_time,
+            reservation_date=parsed_date,
+            reservation_time=parsed_time,
             party_size=party_size,
         )
         return {
@@ -217,20 +219,22 @@ def check_availability(
 def create_reservation(
     customer_name: str,
     customer_phone: str,
-    reservation_date: date,
-    reservation_time: time,
+    reservation_date: str,
+    reservation_time: str,
     party_size: int,
     special_requests: str = "none",
 ) -> dict[str, object]:
     """Create a confirmed table reservation after the customer has explicitly confirmed."""
     db = SessionLocal()
     try:
+        parsed_date = date.fromisoformat(reservation_date.strip())
+        parsed_time = time.fromisoformat(reservation_time.strip())
         res = svc_create_reservation(
             db,
             customer_name=customer_name,
             customer_phone=customer_phone,
-            reservation_date=reservation_date,
-            reservation_time=reservation_time,
+            reservation_date=parsed_date,
+            reservation_time=parsed_time,
             party_size=party_size,
             special_requests=special_requests,
         )
