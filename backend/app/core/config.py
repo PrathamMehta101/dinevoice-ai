@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
     groq_stt_model: str = "whisper-large-v3-turbo"
+    tts_voice: str = "en-IN-NeerjaNeural"
 
     model_config = SettingsConfigDict(
         env_file="../.env",
