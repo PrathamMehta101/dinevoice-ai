@@ -64,6 +64,11 @@ class CreateReservationInput(BaseModel):
     reservation_time: str = Field(..., description="Reservation time in HH:MM format (24-hour).")
     party_size: int = Field(..., ge=1, le=20, description="Number of guests (1 to 20).")
     special_requests: str = Field(default="none", max_length=500, description="Optional special requests.")
+    table_id: str | None = Field(
+        default=None,
+        max_length=20,
+        description="Optional specific table_id selected by the customer on the floor plan, e.g. T005.",
+    )
 
     @field_validator("customer_phone")
     @classmethod
@@ -208,6 +213,14 @@ def check_availability(
                 if tables
                 else None
             ),
+            "available_tables": [
+                {
+                    "table_id": t.table_id,
+                    "table_number": t.table_number,
+                    "seating_capacity": t.seating_capacity,
+                }
+                for t in tables[:10]
+            ],
         }
     except ValueError as exc:
         return {"available": False, "error": str(exc)}
@@ -223,6 +236,7 @@ def create_reservation(
     reservation_time: str,
     party_size: int,
     special_requests: str = "none",
+    table_id: str | None = None,
 ) -> dict[str, object]:
     """Create a confirmed table reservation after the customer has explicitly confirmed."""
     db = SessionLocal()
@@ -237,6 +251,7 @@ def create_reservation(
             reservation_time=parsed_time,
             party_size=party_size,
             special_requests=special_requests,
+            table_id=table_id,
         )
         return {
             "reservation_id": res.reservation_id,

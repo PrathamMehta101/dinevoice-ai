@@ -91,6 +91,85 @@ def find_available_tables(
     return [table for table in candidate_tables if table.table_id not in busy_table_ids]
 
 
+def get_table_floor_plan(
+    db: Session,
+    reservation_date: date,
+    reservation_time: time,
+    party_size: int,
+    duration_minutes: int = DEFAULT_RESERVATION_DURATION_MINUTES,
+) -> dict[str, object]:
+    if party_size <= 0:
+        raise ValueError("party_size must be greater than 0")
+
+    all_tables = list(
+        db.scalars(select(DiningTable).order_by(DiningTable.table_number.asc()))
+    )
+    closed_reason = _validate_open_for_reservation(db, reservation_date, reservation_time)
+    if closed_reason:
+        return {
+            "is_restaurant_open": False,
+            "message": closed_reason,
+            "tables": [
+                {
+                    "table_id": t.table_id,
+                    "table_number": t.table_number,
+                    "seating_capacity": t.seating_capacity,
+                    "is_active": t.is_active,
+                    "status": "unavailable",
+                }
+                for t in all_tables
+            ],
+        }
+
+    existing_reservations = list(
+        db.scalars(
+            select(Reservation).where(
+                Reservation.reservation_date == reservation_date,
+                Reservation.status.in_(ACTIVE_RESERVATION_STATUSES),
+            )
+        )
+    )
+    busy_table_ids = {
+        res.table_id
+        for res in existing_reservations
+        if _time_windows_overlap(res.reservation_time, reservation_time, duration_minutes)
+    }
+
+    items: list[dict[str, object]] = []
+    available_count = 0
+    for t in all_tables:
+        if not t.is_active:
+            table_status = "unavailable"
+        elif t.table_id in busy_table_ids:
+            table_status = "booked"
+        elif t.seating_capacity < party_size:
+            table_status = "unavailable"
+        else:
+            table_status = "available"
+            available_count += 1
+
+        items.append(
+            {
+                "table_id": t.table_id,
+                "table_number": t.table_number,
+                "seating_capacity": t.seating_capacity,
+                "is_active": t.is_active,
+                "status": table_status,
+            }
+        )
+
+    message = (
+        f"{available_count} table(s) available for {party_size} guest(s)."
+        if available_count > 0
+        else f"No tables available for {party_size} guest(s) at this time."
+    )
+    return {
+        "is_restaurant_open": True,
+        "message": message,
+        "tables": items,
+    }
+
+
 def create_reservation(
     db: Session,
     customer_name: str,
@@ -100,6 +179,7 @@ def create_reservation(
     party_size: int,
     special_requests: str = "none",
     duration_minutes: int = DEFAULT_RESERVATION_DURATION_MINUTES,
+    table_id: str | None = None,
 ) -> Reservation:
     if party_size <= 0:
         raise ValueError("party_size must be greater than 0")
@@ -141,7 +221,15 @@ def create_reservation(
     if not available_tables:
         raise ValueError("No tables available for the requested date, time, and party size.")
 
-    chosen_table = available_tables[0]
+    if table_id:
+        requested_id = table_id.strip()
+        chosen_table = next((t for t in available_tables if t.table_id == requested_id), None)
+        if chosen_table is None:
+            raise ValueError(
+                f"Table '{requested_id}' is not available for the requested date, time, and party size."
+            )
+    else:
+        chosen_table = available_tables[0]
     reservation = Reservation(
         reservation_id=f"RES-{uuid.uuid4().hex[:8].upper()}",
         restaurant_id=restaurant.restaurant_id,

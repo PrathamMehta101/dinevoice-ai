@@ -43,16 +43,37 @@ export function getMenuItems(category = '') {
   return fetchJson(`/menu${query}`);
 }
 
-export function sendChatMessage(message, conversationId) {
+export function sendChatMessage(message, conversationId, selectedTableId = null) {
   return fetchJson(
     '/chat',
     {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, conversation_id: conversationId }),
+      body: JSON.stringify({
+        message,
+        conversation_id: conversationId,
+        selected_table_id: selectedTableId,
+      }),
     },
     30000,
   );
+}
+
+export function getTableFloorPlan(reservationDate, reservationTime, partySize) {
+  const params = new URLSearchParams({
+    reservation_date: reservationDate,
+    reservation_time: reservationTime,
+    party_size: String(partySize),
+  });
+  return fetchJson(`/reservations/tables?${params.toString()}`);
+}
+
+export function createReservation(payload) {
+  return fetchJson('/reservations', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
 }
 
 export function transcribeAudio(audioBlob, language = 'en') {

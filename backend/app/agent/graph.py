@@ -91,7 +91,11 @@ def get_agent_graph():
     return builder.compile(checkpointer=MemorySaver())
 
 
-def run_agent_turn(message: str, conversation_id: str) -> dict[str, object]:
+def run_agent_turn(
+    message: str,
+    conversation_id: str,
+    selected_table_id: str | None = None,
+) -> dict[str, object]:
     guard = validate_user_input(message)
     if not guard.allowed:
         return {
@@ -100,12 +104,19 @@ def run_agent_turn(message: str, conversation_id: str) -> dict[str, object]:
             "error": guard.reason,
         }
 
+    prompt_content = message.strip()
+    if selected_table_id:
+        prompt_content = (
+            f"[UI Context: Customer has selected table_id={selected_table_id.strip()} on the floor plan. "
+            f"Use this table_id if confirming a reservation.]\n{prompt_content}"
+        )
+
     graph = get_agent_graph()
     config = {"configurable": {"thread_id": conversation_id}}
     for attempt in range(3):
         try:
             result = graph.invoke(
-                {"messages": [HumanMessage(content=message.strip())], "step_count": 0},
+                {"messages": [HumanMessage(content=prompt_content)], "step_count": 0},
                 config=config,
             )
             last_msg = result["messages"][-1]

@@ -14,6 +14,23 @@ class DiningTableOut(BaseModel):
     seating_capacity: int
 
 
+class TableFloorPlanItem(BaseModel):
+    table_id: str
+    table_number: int
+    seating_capacity: int
+    is_active: bool
+    status: str
+
+
+class TableFloorPlanOut(BaseModel):
+    reservation_date: date
+    reservation_time: time
+    party_size: int
+    is_restaurant_open: bool
+    message: str
+    tables: list[TableFloorPlanItem]
+
+
 class AvailabilityOut(BaseModel):
     reservation_date: date
     reservation_time: time
@@ -29,6 +46,7 @@ class ReservationCreateRequest(BaseModel):
     reservation_time: time
     party_size: int = Field(..., ge=1, le=20)
     special_requests: str = Field(default="none", max_length=500)
+    table_id: str | None = Field(default=None, max_length=20)
 
     @field_validator("customer_phone")
     @classmethod

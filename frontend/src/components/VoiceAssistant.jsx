@@ -8,7 +8,7 @@ const INITIAL_MESSAGE = {
   text: "Namaste! I'm DineVoice, the AI receptionist for The Kitchen in Mumbai. Ask me about our pure-vegetarian menu, prices in INR, allergens, opening hours, or table reservations.",
 };
 
-export function VoiceAssistant() {
+export function VoiceAssistant({ selectedTable = null, onReservationUpdated = null }) {
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [conversationId, setConversationId] = useState(() => `conv-${crypto.randomUUID().slice(0, 12)}`);
   const [inputText, setInputText] = useState('');
@@ -69,9 +69,19 @@ export function VoiceAssistant() {
     setStage('thinking');
 
     try {
-      const chatRes = await sendChatMessage(trimmed, conversationId);
+      const chatRes = await sendChatMessage(
+        trimmed,
+        conversationId,
+        selectedTable?.table_id || null,
+      );
       if (chatRes.conversation_id) {
         setConversationId(chatRes.conversation_id);
+      }
+      if (
+        onReservationUpdated &&
+        /RES-[A-Z0-9]+|confirmed|cancelled/i.test(chatRes.reply || '')
+      ) {
+        onReservationUpdated();
       }
 
       const assistantMsg = {
@@ -167,6 +177,11 @@ export function VoiceAssistant() {
           <p className="status-text" data-stage={stage}>
             {statusLabel}
           </p>
+          {selectedTable && (
+            <p className="selected-table-chip">
+              Map selection: Table #{selectedTable.table_number} ({selectedTable.seating_capacity} seats)
+            </p>
+          )}
         </div>
         <div className="voice-controls-top">
           <label className="toggle-label">

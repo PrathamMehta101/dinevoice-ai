@@ -10,14 +10,40 @@ from app.schemas.reservation import (
     ReservationCancelRequest,
     ReservationCreateRequest,
     ReservationOut,
+    TableFloorPlanItem,
+    TableFloorPlanOut,
 )
 from app.services.reservation_service import (
     cancel_reservation,
     create_reservation,
     find_available_tables,
+    get_table_floor_plan,
 )
 
 router = APIRouter(prefix="/reservations", tags=["reservations"])
+
+
+@router.get("/tables", response_model=TableFloorPlanOut)
+def list_table_floor_plan(
+    reservation_date: date = Query(...),
+    reservation_time: time = Query(...),
+    party_size: int = Query(..., ge=1, le=20),
+    db: Session = Depends(get_db),
+) -> TableFloorPlanOut:
+    plan = get_table_floor_plan(
+        db,
+        reservation_date=reservation_date,
+        reservation_time=reservation_time,
+        party_size=party_size,
+    )
+    return TableFloorPlanOut(
+        reservation_date=reservation_date,
+        reservation_time=reservation_time,
+        party_size=party_size,
+        is_restaurant_open=plan["is_restaurant_open"],
+        message=plan["message"],
+        tables=[TableFloorPlanItem(**t) for t in plan["tables"]],
+    )
 
 
 @router.get("/availability", response_model=AvailabilityOut)
@@ -55,6 +81,7 @@ def book_reservation(
             reservation_time=payload.reservation_time,
             party_size=payload.party_size,
             special_requests=payload.special_requests,
+            table_id=payload.table_id,
         )
         return ReservationOut.model_validate(reservation)
     except ValueError as exc:
