@@ -1,0 +1,13 @@
+reservation_id,restaurant_id,customer_name,customer_phone,reservation_date,reservation_time,party_size,table_id,status,special_requests,created_at
+RES001,R0001,Aarav Sharma,+919000000001,2026-12-12,13:00,2,T001,completed,none,2026-12-10 18:20
+RES002,R0001,Priya Iyer,+919000000002,2026-12-13,20:00,4,T013,completed,Less spicy food,2026-12-11 09:45
+RES003,R0001,Rohan Deshmukh,+919000000003,2026-12-15,19:30,6,T018,completed,Birthday celebration,2026-12-08 14:05
+RES004,R0001,Sneha Patel,+919000000004,2026-12-18,21:00,2,T003,cancelled,Window seat if possible,2026-12-16 11:30
+RES005,R0001,Vikram Nair,+919000000005,2026-12-20,12:30,3,T014,completed,none,2026-12-19 20:10
+RES006,R0001,Ananya Kulkarni,+919000000006,2026-12-24,20:00,4,T015,confirmed,Peanut allergy in party; staff to confirm ingredients,2026-12-20 16:40
+RES007,R0001,Farhan Shaikh,+919000000007,2026-12-24,20:30,2,T005,confirmed,none,2026-12-21 10:15
+RES008,R0001,Meera Joshi,+919000000008,2026-12-25,13:30,5,T019,confirmed,High chair for a toddler,2026-12-18 12:00
+RES009,R0001,Karan Malhotra,+919000000009,2026-12-27,19:00,2,T002,cancelled,none,2026-12-15 17:25
+RES010,R0001,Divya Reddy,+919000000010,2026-12-31,21:00,6,T020,confirmed,New Year's Eve dinner,2026-12-14 13:50
+RES011,R0001,Nikhil Banerjee,+919000000011,2027-01-02,14:00,4,T016,confirmed,Jain preparation requested; staff to confirm,2026-12-21 19:05
+RES012,R0001,Ishita Gupta,+919000000012,2027-01-03,11:30,2,T008,confirmed,Wheelchair accessible table,2026-12-22 09:10

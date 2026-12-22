@@ -1,0 +1,2 @@
+restaurant_id,restaurant_name,location,cuisine,price_range,rating,review_count,avg_meal_price,seating_capacity,phone_number,timezone,description
+R0001,The Kitchen,"Mumbai, Maharashtra, India",Indian vegetarian,₹₹,4.4,1286,500,62,+912200000000,Asia/Kolkata,"Fictional pure-vegetarian restaurant serving North Indian, South Indian, Gujarati and Maharashtrian food."

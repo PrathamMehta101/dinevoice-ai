@@ -1,0 +1,336 @@
+{
+  "validation_passed": true,
+  "validated_as_of": "2026-12-22 12:00",
+  "assumed_seating_minutes": 90,
+  "row_counts": {
+    "restaurants": 1,
+    "menu_items": 70,
+    "ingredients": 100,
+    "menu_item_ingredients": 565,
+    "allergens": 10,
+    "ingredient_allergens": 26,
+    "menu_allergen_review_status": 70,
+    "restaurant_hours": 7,
+    "dining_tables": 20,
+    "reservations": 12
+  },
+  "total_seating_capacity": 62,
+  "items_needing_ingredient_review": 30,
+  "scope_note": "Checks internal consistency only. It does not verify real recipes, suppliers or allergen safety.",
+  "checks": {
+    "columns": {
+      "restaurants": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_items": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_item_ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredient_allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_allergen_review_status": {
+        "passed": true,
+        "errors": []
+      },
+      "restaurant_hours": {
+        "passed": true,
+        "errors": []
+      },
+      "dining_tables": {
+        "passed": true,
+        "errors": []
+      },
+      "reservations": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "missing_values": {
+      "restaurants": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_items": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_item_ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredient_allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_allergen_review_status": {
+        "passed": true,
+        "errors": []
+      },
+      "restaurant_hours": {
+        "passed": true,
+        "errors": []
+      },
+      "dining_tables": {
+        "passed": true,
+        "errors": []
+      },
+      "reservations": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "duplicate_rows": {
+      "restaurants": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_items": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_item_ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredient_allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_allergen_review_status": {
+        "passed": true,
+        "errors": []
+      },
+      "restaurant_hours": {
+        "passed": true,
+        "errors": []
+      },
+      "dining_tables": {
+        "passed": true,
+        "errors": []
+      },
+      "reservations": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "primary_keys": {
+      "restaurants": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_items": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "dining_tables": {
+        "passed": true,
+        "errors": []
+      },
+      "reservations": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_item_ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredient_allergens": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_allergen_review_status": {
+        "passed": true,
+        "errors": []
+      },
+      "restaurant_hours": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "unique_names": {
+      "ingredients.ingredient_name": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_items.item_name": {
+        "passed": true,
+        "errors": []
+      },
+      "allergens.allergen_name": {
+        "passed": true,
+        "errors": []
+      },
+      "dining_tables.table_number": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "foreign_keys": {
+      "menu_items.restaurant_id": {
+        "passed": true,
+        "errors": []
+      },
+      "restaurant_hours.restaurant_id": {
+        "passed": true,
+        "errors": []
+      },
+      "dining_tables.restaurant_id": {
+        "passed": true,
+        "errors": []
+      },
+      "reservations.restaurant_id": {
+        "passed": true,
+        "errors": []
+      },
+      "reservations.table_id": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_item_ingredients.menu_item_id": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_item_ingredients.ingredient_id": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredient_allergens.ingredient_id": {
+        "passed": true,
+        "errors": []
+      },
+      "ingredient_allergens.allergen_id": {
+        "passed": true,
+        "errors": []
+      },
+      "menu_allergen_review_status.menu_item_id": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "business_rules": {
+      "one_restaurant": {
+        "passed": true,
+        "errors": []
+      },
+      "at_least_50_items": {
+        "passed": true,
+        "errors": []
+      },
+      "positive_prices": {
+        "passed": true,
+        "errors": []
+      },
+      "twenty_tables": {
+        "passed": true,
+        "errors": []
+      },
+      "seating_is_62": {
+        "passed": true,
+        "errors": []
+      },
+      "seven_days": {
+        "passed": true,
+        "errors": []
+      },
+      "twelve_reservations": {
+        "passed": true,
+        "errors": []
+      },
+      "every_item_has_ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "one_review_row_per_item": {
+        "passed": true,
+        "errors": []
+      },
+      "no_unused_ingredients": {
+        "passed": true,
+        "errors": []
+      },
+      "required_allergens_present": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "allergen_consistency": {
+      "Milk": {
+        "passed": true,
+        "errors": []
+      },
+      "Peanuts": {
+        "passed": true,
+        "errors": []
+      },
+      "Tree nuts": {
+        "passed": true,
+        "errors": []
+      },
+      "Wheat/Gluten": {
+        "passed": true,
+        "errors": []
+      },
+      "Sesame": {
+        "passed": true,
+        "errors": []
+      },
+      "Soy": {
+        "passed": true,
+        "errors": []
+      },
+      "Mustard": {
+        "passed": true,
+        "errors": []
+      },
+      "labels_and_review_flags": {
+        "passed": true,
+        "errors": []
+      }
+    },
+    "reservations": {
+      "consistency": {
+        "passed": true,
+        "errors": []
+      }
+    }
+  }
+}

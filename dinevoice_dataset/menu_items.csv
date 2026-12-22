@@ -1,0 +1,71 @@
+menu_item_id,restaurant_id,item_name,description,category,price_inr,dietary_classification,availability_status
+M001,R0001,Paneer Tikka,Char-grilled paneer in spiced curd marinade,Starters,320,contains_dairy,available
+M002,R0001,Hara Bhara Kebab,Spinach and green pea patties,Starters,260,vegetarian,available
+M003,R0001,Veg Seekh Kebab,Minced vegetable skewers,Starters,280,contains_dairy,available
+M004,R0001,Crispy Corn,Fried sweet corn tossed with pepper,Starters,240,vegan,available
+M005,R0001,Chilli Paneer,Indo-Chinese paneer with capsicum,Starters,310,contains_dairy,available
+M006,R0001,Vegetable Manchurian,Vegetable dumplings in soy-garlic sauce,Starters,270,vegetarian,available
+M007,R0001,Mushroom Pepper Fry,Mushrooms tossed with black pepper,Starters,290,vegan,available
+M008,R0001,Masala Papad,Roasted papad with onion-tomato topping,Starters,90,vegetarian,available
+M009,R0001,Paneer Butter Masala,Paneer in a buttery tomato-cashew gravy,North Indian main course,360,contains_dairy,available
+M010,R0001,Dal Makhani,Slow-cooked black lentils with butter and cream,North Indian main course,320,contains_dairy,available
+M011,R0001,Palak Paneer,Paneer in spinach gravy,North Indian main course,340,contains_dairy,available
+M012,R0001,Chole Bhature,Spiced chickpeas with fried leavened bread,North Indian main course,280,contains_dairy,available
+M013,R0001,Dal Tadka,Yellow dal tempered with ghee and cumin,North Indian main course,240,contains_dairy,available
+M014,R0001,Aloo Gobi,Dry potato and cauliflower curry,North Indian main course,250,vegan,available
+M015,R0001,Malai Kofta,Paneer-potato dumplings in cashew cream gravy,North Indian main course,370,contains_dairy,available
+M016,R0001,Bhindi Masala,Okra stir-fried with onion and spices,North Indian main course,240,vegan,available
+M017,R0001,Soya Chaap Curry,Soya chunks in onion-tomato gravy,North Indian main course,300,contains_dairy,available
+M018,R0001,Tofu Matar,Tofu and green pea curry,North Indian main course,310,vegan,available
+M019,R0001,Plain Dosa,Crisp fermented rice and lentil crepe,South Indian,140,vegetarian,available
+M020,R0001,Masala Dosa,"Dosa with potato filling, sambar and chutney",South Indian,180,vegetarian,available
+M021,R0001,Idli Sambar,Steamed rice cakes with sambar and chutney,South Indian,120,vegetarian,available
+M022,R0001,Medu Vada,Fried lentil doughnuts with sambar and chutney,South Indian,140,vegetarian,available
+M023,R0001,Onion Uttapam,Thick rice-lentil pancake with onion,South Indian,170,vegan,available
+M024,R0001,Rava Upma,Tempered semolina with vegetables,South Indian,120,contains_dairy,available
+M025,R0001,Lemon Rice,Tangy tempered rice with peanuts,South Indian,180,vegan,available
+M026,R0001,Khaman Dhokla,Steamed gram flour cakes with tempering,Gujarati,150,contains_dairy,available
+M027,R0001,Khandvi,Rolled gram flour and buttermilk bites,Gujarati,170,contains_dairy,available
+M028,R0001,Methi Thepla,Fenugreek flatbreads with curd,Gujarati,160,contains_dairy,available
+M029,R0001,Undhiyu,Winter mixed vegetable and fenugreek dumpling curry,Gujarati,340,vegan,available
+M030,R0001,Sev Tameta nu Shaak,Sweet-tangy tomato curry topped with sev,Gujarati,230,vegetarian,available
+M031,R0001,Gujarati Kadhi,Sweetened curd and gram flour soup,Gujarati,180,contains_dairy,available
+M032,R0001,Gujarati Thali,"Kadhi, dal, Undhiyu, roti, rice, dhokla, shrikhand and buttermilk",Gujarati,480,contains_dairy,available
+M033,R0001,Misal Pav,Spicy sprouted bean curry with farsan-style sev and pav,Maharashtrian,170,vegetarian,available
+M034,R0001,Pav Bhaji,Buttery mashed vegetable curry with pav,Maharashtrian,220,contains_dairy,available
+M035,R0001,Vada Pav,Potato fritter in a bun with garlic chutney,Maharashtrian,80,vegetarian,available
+M036,R0001,Kanda Poha,Flattened rice with onion and peanuts,Maharashtrian,100,vegan,available
+M037,R0001,Sabudana Khichdi,Sago with potato and crushed peanuts,Maharashtrian,150,contains_dairy,available
+M038,R0001,Veg Kolhapuri,Fiery mixed vegetable curry,Maharashtrian,300,vegetarian,available
+M039,R0001,Bharli Vangi,Baby brinjal stuffed with peanut-coconut masala,Maharashtrian,270,vegetarian,available
+M040,R0001,Zunka Bhakri,Dry gram flour curry with jowar flatbread,Maharashtrian,190,vegan,available
+M041,R0001,Puran Poli,Sweet lentil-stuffed flatbread with ghee,Maharashtrian,130,contains_dairy,available
+M042,R0001,Steamed Basmati Rice,Plain steamed basmati,Rice and biryani,140,vegan,available
+M043,R0001,Jeera Rice,Basmati rice tempered with cumin,Rice and biryani,180,contains_dairy,available
+M044,R0001,Veg Biryani,Layered vegetable dum rice with curd and saffron,Rice and biryani,320,contains_dairy,available
+M045,R0001,Paneer Biryani,Dum rice with marinated paneer,Rice and biryani,360,contains_dairy,available
+M046,R0001,Vegetable Pulao,Mildly spiced vegetable rice,Rice and biryani,260,vegetarian,available
+M047,R0001,Curd Rice,Tempered yoghurt rice,Rice and biryani,180,contains_dairy,available
+M048,R0001,Tandoori Roti,Whole wheat clay-oven bread,Breads,35,vegan,available
+M049,R0001,Butter Naan,Leavened bread brushed with butter,Breads,70,contains_dairy,available
+M050,R0001,Garlic Naan,Naan with garlic and butter,Breads,85,contains_dairy,available
+M051,R0001,Cheese Naan,Naan stuffed with cheese,Breads,120,contains_dairy,available
+M052,R0001,Lachha Paratha,Layered whole wheat bread,Breads,70,contains_dairy,available
+M053,R0001,Phulka,Soft puffed roti without fat,Breads,25,vegan,available
+M054,R0001,Jowar Bhakri,Sorghum flatbread,Breads,45,vegan,available
+M055,R0001,Gulab Jamun,Fried milk dumplings in cardamom syrup,Desserts,130,contains_dairy,available
+M056,R0001,Rasmalai,Soft paneer discs in saffron milk,Desserts,160,contains_dairy,available
+M057,R0001,Gajar Halwa,Slow-cooked carrot pudding,Desserts,170,contains_dairy,available
+M058,R0001,Shrikhand,Sweet strained yoghurt with saffron,Desserts,140,contains_dairy,available
+M059,R0001,Ukadiche Modak,Steamed rice dumplings with coconut-jaggery filling,Desserts,150,contains_dairy,available
+M060,R0001,Aamras,Seasonal sweet mango puree,Desserts,180,vegetarian,unavailable
+M061,R0001,Kesar Pista Kulfi,Dense frozen milk dessert,Desserts,150,contains_dairy,available
+M062,R0001,Rose Ice Cream Shake,Rose milk blended with vanilla ice cream,Desserts,190,contains_dairy,available
+M063,R0001,Mango Lassi,Sweet mango yoghurt drink,Beverages,150,contains_dairy,available
+M064,R0001,Sweet Lassi,Chilled sweet yoghurt drink,Beverages,110,contains_dairy,available
+M065,R0001,Masala Chaas,Spiced buttermilk,Beverages,70,contains_dairy,available
+M066,R0001,Masala Chai,Spiced milk tea,Beverages,50,contains_dairy,available
+M067,R0001,Filter Coffee,South Indian milk coffee,Beverages,80,contains_dairy,available
+M068,R0001,Fresh Lime Soda,"Lime with soda, sweet or salted",Beverages,90,vegan,available
+M069,R0001,Sol Kadhi,Kokum and coconut milk digestive drink,Beverages,100,vegan,available
+M070,R0001,Rose Milk,Chilled rose-flavoured milk,Beverages,100,contains_dairy,available

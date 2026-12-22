@@ -1,0 +1,8 @@
+restaurant_id,day_of_week,opening_time,closing_time,is_closed
+R0001,Monday,11:00,23:00,0
+R0001,Tuesday,11:00,23:00,0
+R0001,Wednesday,11:00,23:00,0
+R0001,Thursday,11:00,23:00,0
+R0001,Friday,11:00,23:30,0
+R0001,Saturday,09:00,23:30,0
+R0001,Sunday,09:00,23:30,0
