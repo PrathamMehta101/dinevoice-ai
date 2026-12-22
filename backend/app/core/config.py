@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     database_url: str = ""
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
+    groq_stt_model: str = "whisper-large-v3-turbo"
 
     model_config = SettingsConfigDict(
         env_file="../.env",
