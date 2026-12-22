@@ -1,7 +1,11 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.health import router as health_router
+from app.api.menu import router as menu_router
+from app.api.reservations import router as reservations_router
+from app.api.restaurant import router as restaurant_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -16,4 +20,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": "An unexpected internal error occurred."},
+    )
+
+
 app.include_router(health_router)
+app.include_router(restaurant_router)
+app.include_router(menu_router)
+app.include_router(reservations_router)
